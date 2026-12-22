@@ -1,49 +1,827 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="paper">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 AI 중점학교 운영 성과공유회 | 서울수유초등학교</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 AI 중점학교 운영 성과 공유 | 서울수유초등학교</title>
+<meta name="description" content="교사가 함께 만든 3~6학년 102시간 AI 교육과정. 학교자율시간 편성, 레고 CS&amp;AI 피지컬 컴퓨팅 수업, 담임교사 지원 방법과 자료를 나눕니다.">
+<meta property="og:title" content="2026 AI 중점학교 운영 성과 공유 | 서울수유초등학교">
+<meta property="og:description" content="학교자율시간 편성, 레고 CS&amp;AI 피지컬 컴퓨팅 수업, 담임교사 지원 방법과 자료를 나눕니다.">
+<meta property="og:image" content="https://yjwjess.github.io/suyu-ai-share-2026/img/poster.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314593f'/%3E%3Cpath d='M6 25h6v-5h6v-5h6V9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<script>
+// 스타일: paper(흰 바탕, 기본) / dos / norton / ebook. 글꼴은 고른 스타일에 필요한 것만 받는다.
+var THEMES={paper:["#ffffff"],dos:["#000000","Nanum+Gothic+Coding:wght@400;700"],norton:["#00a8a8","Nanum+Gothic+Coding:wght@400;700"],ebook:["#f1e8d2","Noto+Serif+KR:wght@400;500;700"]};
+function setTheme(t){var v=THEMES[t],id,l;if(!v)return;document.documentElement.dataset.theme=t;document.querySelector("meta[name=theme-color]").content=v[0];
+  if(v[1]){id="font-"+v[1].split(":")[0];if(!document.getElementById(id)){l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+v[1]+"&display=swap";document.head.appendChild(l)}}}
+try{setTheme(localStorage.getItem("suyu-theme"));
+var f=+localStorage.getItem("suyu-fs");if(f>=16&&f<=23)document.documentElement.style.setProperty("--fs",f+"px");}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-  :root { --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb; --accent:#2f5bd3; --bg:#f7f8fb; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:var(--bg); color:var(--ink); padding:24px;
-         font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; line-height:1.6; }
-  main { width:100%; max-width:560px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:40px 32px; text-align:center; }
-  .school { font-size:14px; color:var(--sub); margin:0 0 6px; }
-  h1 { font-size:22px; margin:0 0 28px; word-break:keep-all; }
-  .status { display:inline-block; font-size:28px; font-weight:700; margin:0 0 10px; }
-  .open { font-size:17px; margin:0 0 28px; word-break:keep-all; }
-  .open b { color:var(--accent); }
-  .box { text-align:left; border-top:1px solid var(--line); padding-top:22px; font-size:15px; word-break:keep-all; }
-  .box h2 { font-size:15px; margin:0 0 8px; }
-  .box ul { margin:0 0 18px; padding-left:18px; }
-  .btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none;
-         padding:12px 16px; border-radius:10px; font-weight:600; }
-  .btn:hover { opacity:.92; }
-  .note { font-size:13px; color:var(--sub); margin:10px 0 0; text-align:center; }
+:root{--fs:18px;--bar:56px;--font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--mono:"Nanum Gothic Coding","D2Coding",Consolas,Menlo,"Malgun Gothic",monospace}
+html{color-scheme:light;--bg:#fff;--panel:#f6f7f5;--deep:#fff;--line:#c4ccc7;--ink:#111;--soft:#3c4642;--key:#14593f;--on-key:#fff;--link:#0b4f9e;--mark:#fff5cf}
+html[data-theme=dos]{color-scheme:dark;--font:var(--mono);--bg:#000;--panel:#030e03;--deep:#000;--line:#008800;--ink:#33ff33;--soft:#1fd81f;--key:#88ff66;--on-key:#000;--link:#a5ffcf;--mark:#051a05}
+html[data-theme=norton]{color-scheme:dark;--font:var(--mono);--bg:#0000a8;--panel:#0000a8;--deep:#0000a8;--line:#3f8fd8;--ink:#fff;--soft:#6ff;--key:#ff5;--on-key:#0000a8;--link:#7f7;--mark:#00007a}
+html[data-theme=ebook]{--font:"Noto Serif KR","AppleMyungjo","Batang",serif;--bg:#f5eedc;--panel:#efe5cd;--deep:#f1e8d2;--line:#cbbd9c;--ink:#2e2a24;--soft:#5a5143;--key:#7a3b1d;--on-key:#fff8ea;--link:#1c4c78;--mark:#faefc9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.8 var(--font);word-break:keep-all;overflow-wrap:anywhere}
+img,video,iframe{max-width:100%}
+a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+b,strong{font-weight:700}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px;border-radius:4px}
+.skip,.vh{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--key);color:var(--on-key);padding:10px 16px;border-radius:8px}
+
+/* 위쪽 막대 */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--deep);border-bottom:1px solid var(--line)}
+.bar .name{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .tools{margin-left:auto;display:flex;gap:6px;flex:none}
+.bar button,.bar select{height:40px;padding:0 12px;font-size:15px;font-weight:700;line-height:1;border:1px solid var(--line);border-radius:9px;background-color:transparent;white-space:nowrap}
+.bar select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 16px center,right 10px center;background-repeat:no-repeat}
+.bar option{background:var(--bg);color:var(--ink)}
+.bar button:hover:not(:disabled),.bar select:hover{border-color:var(--key)}
+button:disabled{opacity:.38;cursor:default}
+.progress{position:fixed;z-index:40;left:0;right:0;top:0;height:3px;transform:scaleX(0);transform-origin:0 50%;background:var(--key)}
+.dock{display:none}
+
+/* 배치와 목차 */
+.page{display:grid;grid-template-columns:272px minmax(0,900px);gap:56px;max-width:1290px;margin:0 auto;padding:0 28px}
+.toc{position:sticky;top:var(--bar);align-self:start;max-height:calc(100dvh - var(--bar));overflow-y:auto;padding:34px 0 28px;scrollbar-width:thin}
+.toc p{margin:0 0 10px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 12px;border-radius:9px;color:var(--soft);text-decoration:none;font-size:15.5px;line-height:1.45}
+.toc a span:first-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.toc a:hover{color:var(--ink);background:var(--panel)}
+.toc a[aria-current=true]{background:var(--key);color:var(--on-key);font-weight:700}
+
+/* 글 */
+main{padding:52px 0 40px;min-width:0}
+section{padding:60px 0 0;margin-top:60px;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.4;text-wrap:balance;margin:0}
+h1{font-size:clamp(29px,2.55em,48px);font-weight:900;letter-spacing:-.025em;line-height:1.32}
+h2{font-size:clamp(25px,1.72em,34px);font-weight:900;letter-spacing:-.02em;margin-bottom:18px;display:flex;gap:.5em}
+h2 .n{color:var(--key);flex:none;font-variant-numeric:tabular-nums}
+h3{font-size:1.2em;font-weight:700;margin:44px 0 12px}
+p{margin:0 0 16px;max-width:43em}
+.lead{font-size:1.1em}
+.sub{color:var(--soft);font-size:.89em}
+ul.plain{margin:0 0 16px;padding-left:1.25em;max-width:43em}
+ul.plain li{margin:0 0 7px}
+ul.plain li::marker{color:var(--key)}
+.hero .from{font-weight:500;color:var(--soft);margin-bottom:14px}
+.hero h1{margin-bottom:22px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 38px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--key);color:var(--key);font-weight:700;text-decoration:none;line-height:1.35}
+.btn.main{background:var(--key);color:var(--on-key)}
+.btn:hover{text-decoration:underline}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.nums div{padding:20px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums div:first-child{border-left:0}
+.nums dt{font-size:.83em;line-height:1.55;color:var(--soft)}
+.nums dd{margin:0 0 6px;font-weight:900;font-size:1.85em;line-height:1.2;color:var(--key);font-variant-numeric:tabular-nums}
+.nums dd small{font-size:.52em;font-weight:700;color:var(--ink);margin-left:2px}
+.award{margin:18px 0 0}
+
+/* 부품 */
+.note{margin:26px 0;padding:22px 24px;border:2px solid var(--key);border-radius:16px;background:var(--mark)}
+.note h3{margin:0 0 8px}
+.note p:last-child{margin-bottom:0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{margin-top:9px;font-size:.83em;line-height:1.6;color:var(--soft)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;border:1px solid var(--line)}
+.clip{margin:22px 0 28px;max-width:720px}
+.scroll{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.6}
+caption{text-align:left;font-weight:700;padding:0 0 10px;font-size:1.03em}
+th,td{padding:12px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--key);font-size:.92em;color:var(--soft);font-weight:700;vertical-align:bottom}
+tbody th{font-weight:700;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum th,tr.sum td{border-bottom:0;font-weight:700;color:var(--key)}
+.none{color:var(--soft)}
+.wide2 thead th:nth-child(2){width:36%}
+.money td.num{text-align:right}
+.steps{list-style:none;margin:30px 0 0;padding:0;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start;padding:26px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps>li:last-child{border-bottom:1px solid var(--line)}
+.steps h3{margin:0 0 8px;display:flex;align-items:baseline;gap:12px}
+.steps h3::before{content:counter(s) "단계";flex:none;font-size:.76em;font-weight:700;line-height:1;padding:7px 10px;border-radius:7px;background:var(--key);color:var(--on-key);position:relative;top:-2px}
+.steps p{margin-bottom:8px}
+.steps figure img{aspect-ratio:4/3;object-fit:cover}
+.steps .code img{aspect-ratio:auto;object-fit:contain;background:#fff;padding:12px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:24px 0}
+.pair img{aspect-ratio:4/3;object-fit:cover}
+.card{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.card h3{margin:0 0 8px}
+.card>:last-child{margin-bottom:0}
+.card .plain{font-size:.94em}
+.whitebox img{background:#fff;padding:14px}
+blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:4px solid var(--key);font-size:1.16em;font-weight:500}
+blockquote footer{font-size:.72em;font-weight:400;color:var(--soft);margin-top:4px}
+details{margin:22px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+summary{padding:15px 20px;font-weight:700;cursor:pointer}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .in{padding:18px 20px 8px}
+.tabs{display:flex;gap:8px;margin:30px 0 0;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:0 22px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-weight:700}
+.tabs button:hover{border-color:var(--key)}
+.tabs button[aria-selected=true]{background:var(--key);border-color:var(--key);color:var(--on-key)}
+.pane{padding-top:24px;scroll-margin-top:62px}
+.pane h3{margin-top:0}
+.pane .t{font-weight:700}
+.pane td .d{display:block;color:var(--soft);font-size:.94em}
+.year{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}
+.year .card h3{font-size:1.28em}
+.year .card.next{border:2px solid var(--key)}
+.links{list-style:none;margin:20px 0;padding:0;border-top:1px solid var(--line)}
+.links li{display:grid;grid-template-columns:minmax(210px,34%) 1fr;gap:6px 22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.links a{font-weight:700}
+.links span{color:var(--soft);font-size:.92em;line-height:1.65}
+.deck{position:relative;aspect-ratio:16/9;margin:20px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.deck iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.foot{margin-top:72px;padding:26px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:.86em}
+
+/* MS-DOS */
+html[data-theme=dos] *,html[data-theme=norton] *,html[data-theme=dos] h3::before,html[data-theme=norton] h3::before{border-radius:0!important;letter-spacing:0!important}
+html[data-theme=dos] h1,html[data-theme=dos] h2,html[data-theme=dos] h3,html[data-theme=dos] b{color:var(--key)}
+html[data-theme=dos] .btn.main,html[data-theme=dos] .toc a[aria-current=true]{color:var(--on-key)}
+html[data-theme=dos] section{border-top-style:dashed}
+html[data-theme=dos] h2{gap:.35em}
+html[data-theme=dos] h2 .n::before{content:"C:\\>";color:var(--ink)}
+html[data-theme=dos] h1::after{content:"_";animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* NORTON: 파란 화면, 두 줄 테두리 창, 청록 제목줄 */
+html[data-theme=norton] .bar{background:#00a8a8;border-bottom:0;color:#000}
+html[data-theme=norton] .bar .name{color:#000}
+html[data-theme=norton] .bar button,html[data-theme=norton] .bar select{border-color:#005c5c}
+html[data-theme=norton] .hero,html[data-theme=norton] section{border:3px double #6ff;padding:26px 26px 22px;margin-top:34px}
+html[data-theme=norton] .hero{margin-top:0}
+html[data-theme=norton] h2{margin:-26px -26px 22px;padding:9px 26px;background:#00a8a8;color:#000;font-size:clamp(21px,1.4em,28px)}
+html[data-theme=norton] h2 .n{color:#000}
+html[data-theme=norton] h1,html[data-theme=norton] h3{color:var(--key)}
+html[data-theme=norton] .nums,html[data-theme=norton] .card,html[data-theme=norton] details{border-color:#6ff}
+html[data-theme=norton] .nums div{border-color:#6ff}
+html[data-theme=norton] .note{border-style:double;border-width:4px}
+html[data-theme=norton] .toc a[aria-current=true]{background:#00a8a8;color:#000}
+html[data-theme=norton] .toc a:hover:not([aria-current=true]){background:#00007a}
+html[data-theme=norton] .foot{border-top:0;margin-top:30px}
+
+/* EBOOK: 미색 종이, 명조, 장 제목 */
+html[data-theme=ebook] body{line-height:1.95}
+html[data-theme=ebook] .bar,html[data-theme=ebook] .toc,html[data-theme=ebook] .dock,html[data-theme=ebook] .toc a{font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+html[data-theme=ebook] .page{grid-template-columns:272px minmax(0,800px)}
+html[data-theme=ebook] h1,html[data-theme=ebook] h2{font-weight:700;letter-spacing:-.01em}
+html[data-theme=ebook] h2{flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:34px}
+html[data-theme=ebook] h2 .n{font-size:.58em;font-weight:500}
+html[data-theme=ebook] h2 .n::before{content:"제 "}
+html[data-theme=ebook] h2 .n::after{content:" 장"}
+html[data-theme=ebook] section{padding-top:76px;margin-top:76px}
+html[data-theme=ebook] .nums dd{font-weight:700}
+html[data-theme=ebook] figure img:not(.code img):not(.whitebox img){filter:sepia(.18)}
+
+@media (max-width:1080px){
+  html{scroll-padding-top:14px}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .bar{position:static}
+  .page,html[data-theme=ebook] .page{display:block;max-width:940px;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+  main{padding-top:36px}
+  .dock{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--deep);border-top:1px solid var(--line)}
+  .dock button{height:46px;padding:0 16px;font-size:15.5px;font-weight:700;line-height:1.2;border:1px solid var(--line);border-radius:11px;background:transparent}
+  .dock .toc-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;background:var(--key);border-color:var(--key);color:var(--on-key)}
+  .dock .toc-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.6}
+  .toc{display:none;position:fixed;z-index:29;top:auto;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));max-height:calc(100dvh - 130px);padding:18px 16px 14px;background:var(--deep);border-top:2px solid var(--key);box-shadow:0 0 0 100vmax rgba(0,0,0,.42)}
+  .toc.open{display:block}
+  .toc a{padding:11px 12px;font-size:16.5px}
+  .foot{padding-bottom:26px}
+  html[data-theme=norton] .dock{background:#00a8a8;border-top:0}
+  html[data-theme=norton] .dock button{border-color:#005c5c;color:#000}
+  html[data-theme=norton] .dock .toc-btn{background:#0000a8;color:#ff5;border-color:#0000a8}
+}
+@media (max-width:720px){
+  :root{--fs:17px}
+  .bar{padding:0 14px;gap:7px}
+  .bar .name{font-size:15px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .bar button{padding:0;width:42px}
+  .bar button,.bar select{height:42px}
+  .bar select{font-size:16px;padding-left:10px}
+  .page,html[data-theme=ebook] .page{padding:0 18px}
+  main{padding-top:28px}
+  p,ul.plain{margin-bottom:14px}
+  .lead{font-size:1.06em}
+  section{padding-top:42px;margin-top:42px}
+  h3{margin-top:36px}
+  .go{margin:22px 0 28px;gap:9px}
+  .btn{width:100%;justify-content:center;min-height:52px}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div{padding:16px 14px}
+  .nums div:nth-child(3){border-left:0}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps>li,.two,.year{grid-template-columns:minmax(0,1fr);gap:15px}
+  .steps>li{padding:22px 0}
+  .steps figure img{aspect-ratio:16/10}
+  .pair{gap:10px;margin:18px 0}
+  .links li{grid-template-columns:1fr;gap:2px;padding:13px 0}
+  .links a{display:inline-block;padding:3px 0}
+  th,td{padding:11px 6px}
+  th:first-child,td:first-child{padding-left:0}
+  th:last-child,td:last-child{padding-right:0}
+  .note,.card{padding:18px}
+  blockquote{padding-left:16px}
+  summary{padding:14px 16px}
+  details .in{padding:16px 16px 6px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .tabs button{padding:0}
+  .stack thead{position:absolute;left:-9999px}
+  .stack caption{display:block;padding-bottom:2px}
+  .stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;border:0;padding:0;width:auto}
+  .stack tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .stack th{font-size:.9em;color:var(--key)}
+  .stack td{margin-top:4px}
+  html[data-theme=norton] .page{padding:0 8px}
+  html[data-theme=norton] .hero,html[data-theme=norton] section{padding:18px 13px 14px;margin-top:22px}
+  html[data-theme=norton] h2{margin:-18px -13px 18px;padding:9px 13px;font-size:21px}
+  html[data-theme=norton] main{padding-top:8px}
+  html[data-theme=norton] h1,html[data-theme=dos] h1{font-size:27px}
+  html[data-theme=dos] h2{font-size:23px}
+  html[data-theme=ebook] section{padding-top:52px;margin-top:52px}
+  html[data-theme=ebook] h2{margin-bottom:26px}
+}
+@media (max-width:350px){.bar .name{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html[data-theme=dos] h1::after{animation:none}}
+@media print{
+  html{--bg:#fff!important;--panel:#fff!important;--deep:#fff!important;--ink:#111!important;--soft:#444!important;--key:#14593f!important;--on-key:#fff!important;--link:#0b4f9e!important;--line:#bbb!important;--mark:#fff!important}
+  body{font-size:11pt;padding:0}.bar,.dock,.progress,.toc,.tabs,.go,.deck,video{display:none!important}.page{display:block;padding:0}
+  .pane[hidden]{display:block!important}section{padding-top:20px;margin-top:20px}figure,tr,.card,.note{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<main>
-  <p class="school">서울수유초등학교</p>
-  <h1>2026학년도 AI 중점학교 운영 성과공유회</h1>
-
-  <p class="status">준비 중입니다</p>
-  <p class="open">운영 성과 자료는 <b>2026. 12. 22.(화)</b>부터<br>이 페이지에서 언제든 편하게 보실 수 있습니다.</p>
-
-  <div class="box">
-    <h2>대면 운영 사례 나눔</h2>
-    <p style="margin:0 0 8px">학교에 오시면 운영 과정을 직접 소개해 드리고, 궁금하신 점을 그 자리에서 함께 이야기 나눌 수 있습니다.</p>
-    <ul>
-      <li>일시: 2026. 12. 22.(화) 15:30~16:30</li>
-      <li>장소: 서울수유초등학교 5-3 교실</li>
-      <li>신청: 2026. 12. 18.(금) 17:00까지</li>
-    </ul>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScM-GBjSD73cgIVvfjrYcUduXYXh7wIW2moSWLoyaZwOxvoTA/viewform" target="_blank" rel="noopener">대면 참여 신청하기</a>
-    <p class="note">방문이 어려우셔도 온라인 자료는 신청 없이 보실 수 있습니다.</p>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="bar">
+  <a class="name" href="#top">서울수유초 AI 중점학교</a>
+  <div class="tools" role="group" aria-label="보기 설정">
+    <button type="button" id="fs-down" aria-label="글자 작게">가−</button>
+    <button type="button" id="fs-up" aria-label="글자 크게">가+</button>
+    <label class="vh" for="theme">화면 스타일</label>
+    <select id="theme"><option value="paper">흰 바탕</option><option value="dos">MS-DOS</option><option value="norton">NORTON</option><option value="ebook">EBOOK</option></select>
   </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<div class="page" id="top">
+<nav class="toc" id="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+
+<main id="main">
+<div class="hero">
+  <p class="from">서울수유초등학교 2026학년도 AI 중점학교 운영 성과 공유</p>
+  <h1>교사가 함께 만든 3~6학년 102시간 AI 교육과정</h1>
+  <p class="lead">1학기 실과와 2학기 학교자율시간을 묶어, 3~6학년 학생 모두가 정규 수업에서 AI를 배웠습니다. 수업의 중심은 손으로 만지고, 조립하고, 코딩하는 <b>피지컬 컴퓨팅</b>입니다.</p>
+  <p>학교자율시간을 어떻게 짰는지, 담임교사가 어떻게 수업했는지 궁금하신 선생님을 위해 자료를 골라 담았습니다.</p>
+  <div class="go">
+    <a class="btn main" href="#video">영상 보기 (1분 20초)</a>
+    <a class="btn" href="#plan">학교자율시간 편성 보기</a>
+    <a class="btn" href="#files">자료 바로 가기</a>
+  </div>
+  <dl class="nums">
+    <div><dt>정규 AI 수업<br>(실과 34 + 학교자율시간 68)</dt><dd>102<small>시간</small></dd></div>
+    <div><dt>3~6학년 전원 이수</dt><dd>363<small>명</small></dd></div>
+    <div><dt>전 교원 대상 교내 자율연수</dt><dd>10<small>회</small></dd></div>
+    <div><dt>1~6학년 AI 윤리 교육</dt><dd>486<small>명</small></dd></div>
+  </dl>
+  <p class="award"><b>2026년 AI 중점학교 우수 운영사례 공모전 우수상</b>을 받은 사례입니다.</p>
+</div>
+
+<section id="video">
+  <h2>영상으로 먼저 보기</h2>
+  <p>한 해 동안의 수업, 연수, 동아리, 캠프를 1분 20초에 담았습니다.</p>
+  <video controls preload="none" playsinline poster="img/poster.jpg" src="media/suyu-ai-2026.mp4">
+    영상이 보이지 않으면 <a href="media/suyu-ai-2026.mp4">영상 파일을 직접 열어 주세요</a>.
+  </video>
+</section>
+
+<section id="plan">
+  <h2>학교자율시간은 이렇게 짰습니다</h2>
+  <p>3·4학년은 실과가 없어서 학교자율시간이 AI를 배우는 유일한 정규 시간입니다. 5·6학년은 1학기 실과에서 정보를 먼저 배우고, 2학기 학교자율시간으로 이어 갑니다.</p>
+  <div class="scroll"><table>
+    <caption>학년별 AI 수업 시간</caption>
+    <thead><tr><th>학년</th><th>1학기 실과(정보)</th><th>2학기 학교자율시간</th><th>합계</th></tr></thead>
+    <tbody>
+      <tr><th>3학년</th><td class="none">없음</td><td><b>AI 정보 기초</b><br>17시간</td><td class="num">17시간</td></tr>
+      <tr><th>4학년</th><td class="none">없음</td><td><b>AI 정보 활용</b><br>17시간</td><td class="num">17시간</td></tr>
+      <tr><th>5학년</th><td>17시간</td><td><b>AI 피지컬 컴퓨팅 기초</b><br>17시간</td><td class="num">34시간</td></tr>
+      <tr><th>6학년</th><td>17시간</td><td><b>AI 피지컬 컴퓨팅 활용</b><br>17시간</td><td class="num">34시간</td></tr>
+      <tr class="sum"><th>합계</th><td class="num">34시간</td><td class="num">68시간</td><td class="num">102시간</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">102시간은 네 학년의 수업 시간을 모두 더한 값입니다. 학생 한 명은 3·4학년 때 17시간, 5·6학년 때 34시간을 배웁니다.</p>
+
+  <h3>17시간은 어느 교과에서 가져왔나</h3>
+  <p>학교자율시간을 활동 두 개로 편성했습니다. 하나는 AI 활동, 다른 하나는 체육 활동입니다. AI 활동 17시간은 3·4학년은 과학, 5·6학년은 실과에서 확보했습니다.</p>
+  <div class="scroll"><table>
+    <caption>학교자율시간 편성 시수</caption>
+    <thead><tr><th>학년</th><th>AI 활동</th><th>체육 활동</th><th>합계</th></tr></thead>
+    <tbody>
+      <tr><th>3학년</th><td>과학 17시간</td><td>창의 줄넘기 12시간</td><td class="num">29시간</td></tr>
+      <tr><th>4학년</th><td>과학 17시간</td><td>농구형 게임 12시간</td><td class="num">29시간</td></tr>
+      <tr><th>5학년</th><td>실과 17시간</td><td>킨볼 게임 15시간</td><td class="num">32시간</td></tr>
+      <tr><th>6학년</th><td>실과 17시간</td><td>배구형 게임 15시간</td><td class="num">32시간</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>이렇게 짠 까닭</h3>
+  <ul class="plain">
+    <li><b>2학기에 몰아서 운영했습니다.</b> 한 주제를 끊지 않고 이어서 배울 수 있습니다.</li>
+    <li><b>학년이 오를수록 한 단계 깊어집니다.</b> AI를 체험하고(3학년), 직접 학습시켜 보고(4학년), 교구에 연결하고(5학년), 문제 해결에 활용합니다(6학년).</li>
+    <li><b>피지컬 컴퓨팅은 3학년부터 모든 학년에 넣었습니다.</b> 화면 속 결과가 눈앞의 움직임으로 나타나 이해하기 쉽습니다.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>수업의 중심은 피지컬 컴퓨팅입니다</h2>
+  <p class="lead">주로 쓴 교구는 <b>레고 에듀케이션 컴퓨터 사이언스 &amp; AI(레고 CS&amp;AI)</b>입니다. 3·4학년은 8+ 세트, 5·6학년은 11+ 세트를 썼습니다.</p>
+  <p>처음부터 코딩을 가르치지 않았습니다. 손으로 움직여 보는 활동에서 시작해 네 단계로 나아갑니다. 학급 상황에 맞춰 할 수 있는 단계까지만 해도 수업이 됩니다.</p>
+  <ol class="steps">
+    <li>
+      <figure><img src="img/step1-drive.jpg" width="560" height="420" loading="lazy" alt="교실 바닥에 놓인 작은 자동차 여러 대와 둘러선 학생들의 발"></figure>
+      <div><h3>코딩 없이 움직여 보기</h3>
+      <p>컨트롤러와 모터를 연결하면 바로 움직입니다. 태블릿도 코딩도 필요 없습니다.</p>
+      <p>자동차를 교실 바닥에 늘어놓고 한꺼번에 출발시키며 흥미를 끌어냈습니다.</p></div>
+    </li>
+    <li>
+      <figure><img src="img/step2-build.jpg" width="420" height="300" loading="lazy" alt="교구 상자 하나를 가운데 두고 여러 학생이 손으로 부품을 고르는 모습"><figcaption>방학 캠프의 조립 활동</figcaption></figure>
+      <div><h3>협력해서 조립하기</h3>
+      <p>모둠이 교구 한 상자를 같이 쓰며 작은 자동차를 조립합니다.</p>
+      <p>부품을 찾고, 끼우고, 잘 움직이는지 확인하는 일을 나누어 맡습니다.</p></div>
+    </li>
+    <li>
+      <figure><img src="img/step3-tablet.jpg" style="aspect-ratio:auto" width="543" height="275" loading="lazy" alt="책상 위에 놓인 태블릿과 레고 CS&amp;AI 교구 상자"></figure>
+      <div><h3>태블릿으로 연결해 블록코딩하기</h3>
+      <p>조립한 자동차를 태블릿과 연결하고, 블록을 쌓아 움직임을 정합니다.</p>
+      <p>순서, 반복, 조건을 자동차의 움직임으로 확인합니다. 코딩은 웹브라우저에서 <a href="https://code.legoeducation.com/ko-kr" target="_blank" rel="noopener">레고 코딩 캔버스</a>를 열어 합니다.</p></div>
+    </li>
+    <li>
+      <figure class="code"><img src="img/code-hands.png" width="468" height="198" loading="lazy" alt="블록 코드. 무한 반복 안에서 이동 속도를 오른쪽 손목과 왼쪽 손목 사이의 거리로 정하고 앞으로 이동한다."></figure>
+      <div><h3>AI 블록 활용하기</h3>
+      <p>몸동작을 알아보는 AI 블록을 코드에 넣습니다. 그림의 코드는 <b>손을 벌리면 빨라지는 모터</b>입니다.</p>
+      <p>두 손목 사이의 거리를 속도로 쓰기 때문에, 팔을 넓게 벌릴수록 자동차가 빨라집니다.</p></div>
+    </li>
+  </ol>
+
+  <h3>AI 블록 예시 하나 더</h3>
+  <div class="two">
+    <figure class="whitebox"><img src="img/code-squat.png" width="414" height="228" loading="lazy" alt="블록 코드. 코의 높이가 20보다 높아졌다가 영하 20보다 낮아지기를 기다린 뒤 한 단계 앞으로 움직인다."></figure>
+    <div><p><b>스쿼트하는 만큼 앞으로 가는 자동차</b></p>
+    <p>코의 높이가 올라갔다가 내려가면 스쿼트 한 번으로 보고, 자동차가 한 단계 앞으로 갑니다.</p>
+    <p class="sub">두 예시 모두 담임교사용 수업 슬라이드에 넣어 드린 코드입니다.</p></div>
+  </div>
+
+  <blockquote>“내가 코딩하니 슉슉 움직이니까 너무 좋다.”<footer>학생 사후 설문</footer></blockquote>
+
+  <p>실제 수업 모습은 <a href="#g4" data-tab="t4">4학년 수업 장면 영상(10초)</a>에서 보실 수 있습니다.</p>
+
+  <details>
+    <summary>레고 CS&amp;AI에는 어떤 단원이 있나요?</summary>
+    <div class="in">
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>세트</th><th>단원</th><th>컴퓨터 없이 하는 수업</th><th>AI 단원의 수업</th></tr></thead>
+        <tbody>
+          <tr><th>8+<br><span class="sub">(3·4학년)</span></th><td>기초 사항, 이벤트, 루프, 조건문, 변수, AI 및 데이터</td><td><b>컴퓨터 없이:</b> 캐슬 퀘스트, 색상을 이용한 안무, 섬 탐험가, 꿀벌의 행동</td><td><b>AI:</b> 몬스터 미로, 몬스터 간식 시간, 포즈 취하기, 따라하기, 스토리 스튜디오</td></tr>
+          <tr><th>11+<br><span class="sub">(5·6학년)</span></th><td>기초 사항, 루프, 조건문, 변수, 함수, AI 및 데이터</td><td><b>컴퓨터 없이:</b> 레스토랑 루키</td><td><b>AI:</b> 댄스 파트너, 댄스 트레이너, 스케이트보드 스턴트, 초고속 스케이트보드, 포즈 암호</td></tr>
+        </tbody>
+      </table></div>
+      <p class="sub">레고 에듀케이션 교사용 사이트 기준(2026. 12. 22. 확인). 자세한 수업 자료는 로그인해야 열리는 경우가 많습니다.</p>
+    </div>
+  </details>
+  <p>동아리와 캠프에서는 마이크로비트, 아두이노, 햄스터봇, AI 카메라도 함께 활용했습니다.</p>
+</section>
+
+<section id="lessons">
+  <h2>학년별 17차시, 계획과 실제</h2>
+  <div class="note">
+    <h3>계획서의 차시는 본격적인 운영 전에 만든 내용입니다</h3>
+    <p>실제로 운영하면서 <b>피지컬 컴퓨팅 수업 중심으로 조정했습니다.</b> 실제 수업은 레고 CS&amp;AI 활동이 중심이었습니다. 아래 차시표는 시간을 어떻게 나누어 계획했는지 참고하실 때 쓰시면 됩니다.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="학년 선택">
+    <button type="button" role="tab" id="t3" aria-controls="g3" aria-selected="true">3학년</button>
+    <button type="button" role="tab" id="t4" aria-controls="g4" aria-selected="false" tabindex="-1">4학년</button>
+    <button type="button" role="tab" id="t5" aria-controls="g5" aria-selected="false" tabindex="-1">5학년</button>
+    <button type="button" role="tab" id="t6" aria-controls="g6" aria-selected="false" tabindex="-1">6학년</button>
+  </div>
+  <div class="pane" role="tabpanel" id="g3" aria-labelledby="t3">
+    <h3>3학년 AI 정보 기초</h3>
+    <p><b>실제 운영:</b> 레고 CS&amp;AI 8+ 활동을 중심으로 운영했습니다. ‘인공지능이 무엇일까요’ 수업 슬라이드로 AI의 기초를 함께 다루었습니다.</p>
+    <div class="scroll"><table>
+      <caption>계획서의 차시표</caption>
+      <thead><tr><th>차시</th><th>주제와 내용</th></tr></thead>
+      <tbody>
+        <tr><th class="num">1-2</th><td><span class="t">안녕, 내 친구 AI!</span><span class="d">우리 주변의 AI 찾기, 태블릿으로 AI가 내 그림 맞추기(퀵드로우)</span></td></tr>
+        <tr><th class="num">3-4</th><td><span class="t">똑똑한 그림 그리기</span><span class="d">AI와 협력하여 멋진 과학 그림 완성하기(오토드로우), ‘인간과 AI의 협업’ 이해</span></td></tr>
+        <tr><th class="num">5-6</th><td><span class="t">미끄럼틀의 비밀</span><span class="d">과학 블록으로 미끄럼틀을 만들고 마찰력 실험하기, 관찰 데이터 기록</span></td></tr>
+        <tr><th class="num">7-8</th><td><span class="t">힘을 합쳐 으랏차!</span><span class="d">지레와 도르래 블록으로 무거운 물건 들어 올리기, 과학적 원리 탐구</span></td></tr>
+        <tr><th class="num">9-10</th><td><span class="t">빙글빙글 기어 세상</span><span class="d">기어 블록을 연결하여 회전하는 놀이기구 만들기</span></td></tr>
+        <tr><th class="num">11-12</th><td><span class="t">바른 디지털 어린이</span><span class="d">인터넷에서 예절 지키기, AI 사용 시 주의점(디지털 시민성)</span></td></tr>
+        <tr><th class="num">13-14</th><td><span class="t">내가 만든 미래 자동차</span><span class="d">바퀴와 축 블록을 활용해 미래형 자동차 조립하기</span></td></tr>
+        <tr><th class="num">15-16</th><td><span class="t">수유 과학 전시회</span><span class="d">한 학기 동안 만든 블록 작품 전시하고 친구들과 공유하기</span></td></tr>
+        <tr><th class="num">17</th><td><span class="t">성찰과 꿈 나누기</span><span class="d">AI와 함께할 나의 미래 모습 상상하고 기록하기</span></td></tr>
+      </tbody>
+    </table></div>
+    <details>
+      <summary>성취기준과 평가 계획</summary>
+      <div class="in"><ul class="plain">
+        <li>[3과AI기초01-01] 우리 주변의 인공지능 사례를 찾고 인공지능 기술의 특징에 흥미를 갖는다.</li>
+        <li>[3과AI기초02-01] 기초적인 기계 장치의 원리를 이해하고 교구 블록을 활용하여 움직이는 구조물을 제작한다.</li>
+        <li><b>11월 서술형 평가:</b> 우리 주변의 인공지능 사례를 찾아 기술의 특징을 관찰하고 설명하기</li>
+        <li><b>12월 관찰 평가:</b> 기계 요소(기어, 바퀴 등)를 결합하여 움직이는 구조물 모형을 조립하고 제작하기</li>
+      </ul></div>
+    </details>
+    <p><a href="files/plan-grade3.hwpx" download="2026 학교자율시간 운영 계획서(3학년)_서울수유초.hwpx">3학년 운영 계획서 내려받기 (한글 파일)</a></p>
+  </div>
+  <div class="pane" role="tabpanel" id="g4" aria-labelledby="t4">
+    <h3>4학년 AI 정보 활용</h3>
+    <p><b>실제 운영:</b> 레고 CS&amp;AI 8+ 활동을 중심으로 운영했습니다. 티처블 머신으로 데이터를 모으고, 학습시키고, 분류하는 활동은 수행평가로 연결했습니다.</p>
+    <figure class="clip">
+      <video controls muted loop playsinline preload="none" poster="img/grade4-poster.jpg" src="media/grade4-class.mp4">
+        영상이 보이지 않으면 <a href="media/grade4-class.mp4">영상 파일을 직접 열어 주세요</a>.
+      </video>
+      <figcaption>4학년 학교자율시간 피지컬 컴퓨팅 수업 장면(10초, 소리 없음). 함께 조립한 탈것이 트랙 위를 달립니다.</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <caption>계획서의 차시표</caption>
+      <thead><tr><th>차시</th><th>주제와 내용</th></tr></thead>
+      <tbody>
+        <tr><th class="num">1-2</th><td><span class="t">AI는 어떻게 배울까?</span><span class="d">AI에게 데이터 학습시켜 보기(티처블 머신), ‘기계학습’의 기초 이해</span></td></tr>
+        <tr><th class="num">3-4</th><td><span class="t">진짜 정보? 가짜 정보?</span><span class="d">AI가 만든 정보 비판적으로 보기, ‘책임감 있는 사용’</span></td></tr>
+        <tr><th class="num">5-6</th><td><span class="t">더 빠르게 달리기</span><span class="d">경사면 블록과 자동차로 속력 측정하기, 실험 결과 기록하기</span></td></tr>
+        <tr><th class="num">7-8</th><td><span class="t">튼튼한 건물 설계</span><span class="d">지진에 견디는 구조물 블록으로 만들기, 과학적 문제 해결</span></td></tr>
+        <tr><th class="num">9-10</th><td><span class="t">똑똑한 에너지 도우미</span><span class="d">빛과 바람을 이용한 기계 모델링, 환경을 생각하는 마음 기르기</span></td></tr>
+        <tr><th class="num">11-12</th><td><span class="t">저작권 지킴이</span><span class="d">AI로 만든 작품의 출처 표시하기, 디지털 창작 윤리</span></td></tr>
+        <tr><th class="num">13-14</th><td><span class="t">우리 학교 문제 해결</span><span class="d">학교생활의 불편함을 블록 발명품으로 해결하기</span></td></tr>
+        <tr><th class="num">15-16</th><td><span class="t">AI 프로젝트 발표회</span><span class="d">우리 모둠의 발명품 시연 및 피드백 주고받기</span></td></tr>
+        <tr><th class="num">17</th><td><span class="t">성찰 기록장</span><span class="d">한 학기 동안의 성장을 디지털 포트폴리오로 정리하기</span></td></tr>
+      </tbody>
+    </table></div>
+    <details>
+      <summary>성취기준과 평가 계획</summary>
+      <div class="in"><ul class="plain">
+        <li>[4과AI활용01-01] 주변에서 AI 활용 사례를 찾고 AI가 데이터 학습을 통해 분류하고 인식함을 이해한다.</li>
+        <li>[4과AI활용02-01] 생활 속의 불편한 점을 찾아 교구 블록을 활용하여 창의적인 해결 방안을 제작하고 시연한다.</li>
+        <li><b>11월 관찰·서술형 평가:</b> 인공지능 학습 도구로 데이터를 수집·학습시켜 사물이나 동작을 분류하기</li>
+        <li><b>12월 산출물·관찰 평가:</b> 생활 속 문제 상황을 해결할 수 있는 발명품 모형을 교구 블록으로 제작하고 시연하기</li>
+      </ul></div>
+    </details>
+    <p><a href="files/plan-grade4.hwpx" download="2026 학교자율시간 운영 계획서(4학년)_서울수유초.hwpx">4학년 운영 계획서 내려받기 (한글 파일)</a></p>
+  </div>
+  <div class="pane" role="tabpanel" id="g5" aria-labelledby="t5">
+    <h3>5학년 AI 피지컬 컴퓨팅 기초</h3>
+    <p><b>실제 운영:</b> 레고 CS&amp;AI 11+ 활동을 중심으로 운영했습니다. 실과 정보 협력수업, 안전한 디지털 생활 수업과 함께 짰습니다.</p>
+    <div class="scroll"><table>
+      <caption>계획서의 차시표</caption>
+      <thead><tr><th>차시</th><th>주제와 내용</th></tr></thead>
+      <tbody>
+        <tr><th class="num">1-2</th><td><span class="t">알고리즘과 블록 코딩</span><span class="d">코딩의 기본 구조 이해 및 간단한 게임 만들기(스크래치, 엔트리)</span></td></tr>
+        <tr><th class="num">3-4</th><td><span class="t">AI 코딩 키트 첫걸음</span><span class="d">메인 허브와 모터 연결 및 기초 움직임 제어하기</span></td></tr>
+        <tr><th class="num">5-6</th><td><span class="t">거리를 재는 눈</span><span class="d">초음파 센서를 활용해 장애물을 피하는 장치 제작</span></td></tr>
+        <tr><th class="num">7-8</th><td><span class="t">색깔을 읽는 로봇</span><span class="d">컬러 센서로 색깔에 따라 멈추는 자동화 모델 만들기</span></td></tr>
+        <tr><th class="num">9-10</th><td><span class="t">안전한 디지털 생활</span><span class="d">개인정보 보호의 중요성 및 안전한 기술 사용법 익히기</span></td></tr>
+        <tr><th class="num">11-12</th><td><span class="t">스마트 홈 설계하기</span><span class="d">사람을 감지하면 문이 열리는 생활 밀착형 장치 제작</span></td></tr>
+        <tr><th class="num">13-14</th><td><span class="t">도움 주는 로봇 발명</span><span class="d">우리 반의 불편함을 해결할 창의적인 로봇 조립 및 코딩</span></td></tr>
+        <tr><th class="num">15-16</th><td><span class="t">AI 엑스포 준비</span><span class="d">결과물의 작동 원리를 정리하고 시연 준비하기</span></td></tr>
+        <tr><th class="num">17</th><td><span class="t">성찰과 마무리</span><span class="d">한 학기 활동 소감 나누기 및 자기 평가 실시</span></td></tr>
+      </tbody>
+    </table></div>
+    <details>
+      <summary>성취기준과 평가 계획</summary>
+      <div class="in"><ul class="plain">
+        <li>[5실AI기초01-01] 피지컬 컴퓨팅 교구의 기본 부품을 이해하고, 하드웨어 장치를 목적에 맞게 조립하여 연결한다.</li>
+        <li>[5실AI기초02-01] 교구의 센서와 모터를 활용하여 생활 속 문제를 해결하는 자동화 장치를 제작하고 시연한다.</li>
+        <li><b>11월 관찰·실기 평가:</b> 코딩 키트 부품(허브, 모터, 센서)의 기능을 알고 알맞게 연결하기</li>
+        <li><b>12월 관찰 평가:</b> 센서와 모터를 결합하여 일상 속 문제를 해결하는 자동화 로봇 장치를 제작하고 시연하기</li>
+      </ul></div>
+    </details>
+    <p><a href="files/plan-grade5.hwpx" download="2026 학교자율시간 운영 계획서(5학년)_서울수유초.hwpx">5학년 운영 계획서 내려받기 (한글 파일)</a></p>
+  </div>
+  <div class="pane" role="tabpanel" id="g6" aria-labelledby="t6">
+    <h3>6학년 AI 피지컬 컴퓨팅 활용</h3>
+    <p><b>실제 운영:</b> 레고 CS&amp;AI 11+ 활동을 중심으로 운영했습니다. 티처블 머신으로 AI가 배우는 과정을 살펴보는 활동은 수행평가로 연결했습니다.</p>
+    <div class="scroll"><table>
+      <caption>계획서의 차시표</caption>
+      <thead><tr><th>차시</th><th>주제와 내용</th></tr></thead>
+      <tbody>
+        <tr><th class="num">1-2</th><td><span class="t">머신러닝과 우리 사회</span><span class="d">AI 기술이 가져올 미래 변화 토론 및 이미지 분류 모델 만들기(머신러닝 포 키즈)</span></td></tr>
+        <tr><th class="num">3-4</th><td><span class="t">로봇과 AI의 만남</span><span class="d">내가 학습시킨 모델로 로봇의 움직임 제어하기</span></td></tr>
+        <tr><th class="num">5-6</th><td><span class="t">정밀한 로봇 팔 제작</span><span class="d">모터를 정밀하게 제어해 물건을 옮기는 구조물 만들기</span></td></tr>
+        <tr><th class="num">7-8</th><td><span class="t">공정한 AI 돋보기</span><span class="d">인공지능 데이터 편향성 이해 및 윤리적 사용 토론하기</span></td></tr>
+        <tr><th class="num">9-10</th><td><span class="t">자율주행의 원리</span><span class="d">여러 센서를 동시에 활용해 선을 따라가는 모델 제작</span></td></tr>
+        <tr><th class="num">11-12</th><td><span class="t">세상을 돕는 프로젝트 I</span><span class="d">사회 문제 해결을 위한 아이디어 구상 및 시제품 제작</span></td></tr>
+        <tr><th class="num">13-14</th><td><span class="t">세상을 돕는 프로젝트 II</span><span class="d">센서와 코딩을 고도화하여 작품의 완성도 높이기</span></td></tr>
+        <tr><th class="num">15-16</th><td><span class="t">AI 엑스포 준비</span><span class="d">최종 작품의 시연 시나리오를 짜고 발표 자료 만들기</span></td></tr>
+        <tr><th class="num">17</th><td><span class="t">디지털 시민 선언</span><span class="d">미래 사회의 주인이 될 나의 다짐 및 최종 성찰 기록하기</span></td></tr>
+      </tbody>
+    </table></div>
+    <details>
+      <summary>성취기준과 평가 계획</summary>
+      <div class="in"><ul class="plain">
+        <li>[6실AI활용01-01] 인공지능이 만들어지는 과정을 체험한다.</li>
+        <li>[6실AI활용02-01] AI 모델과 피지컬 컴퓨팅 교구를 융합하여 사회적 문제를 해결하는 작품을 제작하고 시연한다.</li>
+        <li><b>11월 관찰 평가:</b> AI가 사물이나 얼굴을 구별하기 위해 많은 데이터가 필요함을 이해하고 설명하기</li>
+        <li><b>12월 산출물·관찰 평가:</b> AI 인식 모델과 교구의 센서·모터를 융합하여 사회 문제를 해결하는 피지컬 컴퓨팅 작품을 제작하고 시연하기</li>
+      </ul></div>
+    </details>
+    <p><a href="files/plan-grade6.hwpx" download="2026 학교자율시간 운영 계획서(6학년)_서울수유초.hwpx">6학년 운영 계획서 내려받기 (한글 파일)</a></p>
+  </div>
+</section>
+
+<section id="support">
+  <h2>담임교사가 바로 수업할 수 있게 준비했습니다</h2>
+  <p>학교자율시간 AI 수업은 담임교사가 맡았습니다. AI 수업이 처음인 선생님도 시작할 수 있도록 세 가지를 준비했습니다.</p>
+  <h3>학년별 교구 연수 4회</h3>
+  <p>10월 말, 학년 협의로 날짜를 잡아 회차마다 30~40분씩 열었습니다. 교구를 직접 조립해 보고, 교육과정과 평가 방법을 함께 살펴보았습니다.</p>
+  <div class="two">
+    <div><h3 style="margin-top:0">학년별 수업 자료 게시판</h3>
+      <p>교육과정, 평가 계획, 수업 슬라이드, 수행평가를 학년별로 한곳에 모았습니다. 내년에 담임이 바뀌어도 그대로 꺼내 쓸 수 있습니다.</p>
+      <p><a href="https://joo.is/suyuai" target="_blank" rel="noopener">수업 자료 게시판 열기 (joo.is/suyuai)</a></p></div>
+    <figure><img src="img/board.jpg" width="1150" height="675" loading="lazy" alt="3학년부터 6학년까지 교육과정과 평가 계획이 열로 정리된 게시판 화면"></figure>
+  </div>
+  <div class="two">
+    <div><h3 style="margin-top:0">수행평가 웹앱</h3>
+      <p>부품을 누르면 화면 속 자동차에 끼워집니다. 교구가 없어도 조립 과정을 익히고 평가할 수 있습니다.</p></div>
+    <figure><img src="img/webapp.jpg" width="796" height="587" loading="lazy" alt="왼쪽 바퀴, 오른쪽 바퀴, 표시 블록을 눌러 자동차를 조립하는 웹앱 화면"></figure>
+  </div>
+  <div class="note">
+    <h3>두 가지 길을 열어 두었습니다</h3>
+    <p>“부담되면 웹앱으로, 여력이 되면 실제 교구로 해 보세요.” 이렇게 안내했더니 3~6학년 담임교사 모두 실제 교구로 수업했습니다.</p>
+  </div>
+  <h3>교구는 옮기기 쉽게 정리했습니다</h3>
+  <p>바퀴 달린 카트와 번호를 붙인 상자에 나누어 담았습니다. 충전이 필요한 부품은 충전기와 한 상자에 넣어, 교실로 옮겨 바로 쓸 수 있습니다.</p>
+  <div class="pair">
+    <figure><img src="img/carts.jpg" width="895" height="668" loading="lazy" alt="교구 상자를 층층이 담은 이동식 카트 네 대"><figcaption>교구를 나누어 담은 이동식 카트</figcaption></figure>
+    <figure><img src="img/charge.jpg" width="894" height="664" loading="lazy" alt="투명 상자 안에 다구 충전기와 모터, 센서가 함께 들어 있는 모습"><figcaption>충전기와 함께 보관한 모터와 센서</figcaption></figure>
+  </div>
+</section>
+
+<section id="training">
+  <h2>교사가 교사를 가르쳤습니다</h2>
+  <p>학교자율시간 수업, 교내 자율연수, 방과후 동아리, 방학 캠프를 모두 본교 교사가 맡았습니다. 사업이 끝나도 가르칠 사람이 학교에 남습니다.</p>
+  <p class="sub">5·6학년 실과 정보 수업은 구청 교육경비보조금을 받아 협력수업을 함께 운영했습니다.</p>
+  <div class="scroll"><table class="stack">
+    <caption>1 · 8 · 34 구조</caption>
+    <thead><tr><th>인원</th><th>누구</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><th>1명</th><td><b>사업 총괄 교사</b></td><td>계획, 예산, 교구, 자료를 준비합니다.</td></tr>
+      <tr><th>8명</th><td><b>교원학습공동체 ‘에듀테크랩’</b></td><td>학년 대표가 먼저 배워 연수를 열고, 같은 학년 동료를 돕습니다.</td></tr>
+      <tr><th>34명</th><td><b>전 교원</b></td><td>매달 자율연수에 참여하고 수업에 적용합니다.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>부담을 줄인 세 가지 규칙</h3>
+  <ul class="plain">
+    <li><b>강의는 한 사람이 1년에 한 번만 합니다.</b> 희망하면 더 할 수 있습니다.</li>
+    <li><b>1학기에는 활용, 2학기에는 원리를 다룹니다.</b> 수업에 바로 쓸 도구부터 익혔습니다.</li>
+    <li><b>연수가 끝난 뒤에도 1:1로 돕습니다.</b> 막히는 부분은 강의한 교사에게 다시 물어봅니다.</li>
+  </ul>
+  <p>연수에서는 캔바, 풀리수학, 심스페이스, 자작자작, 퀴즈앤처럼 교실에서 바로 쓸 수 있는 도구를 다루었습니다. 연수 자료는 모두 게시판에 쌓아 두었습니다.</p>
+  <p><a href="https://joo.is/에듀테크랩" target="_blank" rel="noopener">에듀테크랩 연수 자료 열기 (joo.is/에듀테크랩)</a></p>
+  <details>
+    <summary>학년 대표는 어떻게 모았나요?</summary>
+    <div class="in"><p>한 사람씩 찾아가 부탁했습니다. “학교자율시간 운영할 때 미리 저한테 배우셔서, 학년에 어려워하시는 선생님들 도와드리는 역할 해 주실 수 있을까요?”</p>
+    <p>부탁한 일은 학년 동료를 돕는 역할 하나였습니다. 8명이 먼저 동의한 뒤, 토론이 있는 교직원 회의에서 전 교직원의 동의를 구했습니다.</p></div>
+  </details>
+</section>
+
+<section id="aix">
+  <h2>교과 수업에도 AI를 넣었습니다</h2>
+  <p>9월 동료장학 공개수업 25개 가운데 9개가 AI·에듀테크를 활용한 수업이었습니다. 실과, 사회, 미술, 도덕, 영어, 국어, 음악까지 7개 교과에서 나왔습니다.</p>
+  <p>여러 수업에서 <b>AI가 틀리는 장면을 수업 재료로 썼습니다.</b> 학생이 오답을 찾고, 왜 틀렸는지 설명합니다.</p>
+  <div class="scroll"><table class="stack wide2">
+    <caption>한 해 동안의 수업 사례</caption>
+    <thead><tr><th>학년·교과</th><th>수업</th><th>AI를 활용한 방법</th></tr></thead>
+    <tbody>
+      <tr><th>1학년 통합</th><td><b>AI 친구와 마음 그림 그리기</b></td><td>그림으로 그린 마음을 퀵드로우 AI가 알아맞히는지 확인합니다.</td></tr>
+      <tr><th>2학년 국어</th><td><b>내 말을 글자로 바꾸는 AI</b></td><td>받아쓰기 낱말을 말로 입력하고, AI가 바꾼 글자와 비교합니다.</td></tr>
+      <tr><th>3학년 과학</th><td><b>동물 그림을 알아보는 AI</b></td><td>AI가 헷갈린 그림에서 동물 분류 기준을 찾습니다.</td></tr>
+      <tr><th>5학년 실과·국어</th><td><b>말과 그림을 알아보는 AI 만들기</b></td><td>손 모양 사진으로 AI를 학습시킨 뒤 왼손을 틀리는 원인을 찾습니다. 학생의 답은 “오른손만 가르쳐 줬기 때문이에요.”였습니다.</td></tr>
+      <tr><th>5학년 사회</th><td><b>AI 챗봇과 유물 도슨트 되기</b></td><td>챗봇이 알려 준 유물 정보를 교과서와 공식 자료로 확인하고 설명문을 씁니다.</td></tr>
+      <tr><th>6학년 미술</th><td><b>생성형 AI로 상업광고 완성하기</b></td><td>광고를 먼저 직접 만들고, 부족한 부분만 AI로 채웁니다.</td></tr>
+      <tr><th>6학년 도덕</th><td><b>미래 세대에 대한 책임</b></td><td>챗봇이 연기하는 ‘미래 친구’와 대화한 뒤 역할극으로 이어 갑니다.</td></tr>
+      <tr><th>6학년 실과·수학</th><td><b>도형 길을 달리는 햄스터봇</b></td><td>정다각형의 각도로 길을 코딩하고, AI 렌즈로 표지판을 인식합니다.</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>5학년 사회 수업은 어떤 순서로 했나요?</summary>
+    <div class="in two" style="margin:0">
+      <ol class="plain" style="margin:0 0 12px;padding-left:1.3em">
+        <li>3D 문화재 사이트에서 유물을 돌려 보며 관찰합니다.</li>
+        <li>AI에 묻기 전에 궁금한 점을 활동지에 먼저 적습니다.</li>
+        <li>교사가 챗봇이 틀리는 장면을 직접 보여 줍니다.</li>
+        <li>챗봇에 묻고, 출처를 따져 보며 자료를 모읍니다.</li>
+        <li>설명문과 퀴즈를 만듭니다.</li>
+        <li>서로 퀴즈를 풀며 배운 내용을 나눕니다.</li>
+      </ol>
+      <figure style="margin-bottom:14px"><img src="img/docent.jpg" width="900" height="675" loading="lazy" alt="모둠 학생들이 태블릿의 유물 사진과 활동지를 함께 보는 모습. 얼굴은 가려져 있다."><figcaption>유물 활동지와 챗봇 답을 대조하는 모둠 활동</figcaption></figure>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <h2>더 배우고 싶은 학생에게</h2>
+  <p>정규 수업은 모든 학생이 함께 배우는 시간입니다. 더 깊이 배우고 싶은 학생을 위해 동아리, 캠프, 대회를 이어서 마련했습니다.</p>
+  <div class="scroll"><table class="stack wide2">
+    <thead><tr><th>구분</th><th>이름과 대상</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>동아리</th><td><b>AI-컴퓨팅부</b>(5학년 창체)<br><b>인공지능부</b>(6학년 창체)<br><b>AI 테크리드</b>(방과후, 주 1회)</td><td>창체 동아리는 스크래치와 인식 모델, 생활 속 AI를 다룹니다. AI 테크리드는 아두이노 회로와 센서, AI 카메라까지 나아갑니다.</td></tr>
+      <tr><th>방학 캠프</th><td><b>AI 새싹 캠프</b>(3·4학년 24명, 8차시)<br><b>AI 테크리드 캠프</b>(5·6학년 20명, 8차시)<br><b>AI 마음돌봄 캠프</b>(5·6학년 20명, 20차시)</td><td>본교 교사 11명이 직접 지도했습니다.</td></tr>
+      <tr><th>교내 대회</th><td><b>AI 엔트리 코딩 대회</b>(5·6학년 희망 학생)<br><b>타자왕 대회</b>(3~6학년 학급 대표)</td><td>코딩 대회는 신청서 없이 작품만 내면 참가합니다. AI 블록을 쓰거나 우리 동네 문제를 풀면 각각 15점을 더 줍니다.</td></tr>
+      <tr><th>연합 캠프</th><td><b>사제동행 STAR 캠프</b> 2회 참가</td><td>학생이 부스를 운영하고 로봇 미션에 도전했습니다.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="pair">
+    <figure><img src="img/hamster.jpg" width="649" height="464" loading="lazy" alt="노트북 옆에서 햄스터봇을 손으로 놓는 모습"><figcaption>햄스터봇 코딩</figcaption></figure>
+    <figure><img src="img/aicam.jpg" width="604" height="485" loading="lazy" alt="AI 카메라가 달린 작은 자동차를 두 손으로 조작하는 모습"><figcaption>AI 카메라를 단 자동차</figcaption></figure>
+  </div>
+  <h3>이웃 학교와 교구를 빌려 씁니다</h3>
+  <p>학교마다 교구가 필요한 때가 다릅니다. 수업 시기가 겹치지 않는 이웃 학교와 무상으로 교구를 서로 빌려 쓰면, 새로 사지 않고도 더 많은 교구로 수업할 수 있습니다.</p>
+</section>
+
+<section id="budget">
+  <h2>예산 5,000만 원은 이렇게 썼습니다</h2>
+  <p>사업이 끝난 뒤에도 남는 것에 먼저 썼습니다. 전체의 절반이 넘는 2,846만 원을 교구와 컴퓨터 같은 비품에 배정했습니다.</p>
+  <div class="two">
+    <table class="money">
+      <caption>항목별 예산</caption>
+      <tbody>
+        <tr><th>비품</th><td class="num">2,846만 원</td></tr>
+        <tr><th>교육운영비</th><td class="num">1,055만 원</td></tr>
+        <tr><th>인건비</th><td class="num">672만 원</td></tr>
+        <tr><th>업무추진비</th><td class="num">247만 원</td></tr>
+        <tr><th>소프트웨어</th><td class="num">180만 원</td></tr>
+        <tr class="sum"><th>합계</th><td class="num">5,000만 원</td></tr>
+      </tbody>
+    </table>
+    <table class="money">
+      <caption>많이 쓴 곳</caption>
+      <tbody>
+        <tr><td>피지컬 AI 컴퓨팅 교구 24세트</td><td class="num">1,608만 원</td></tr>
+        <tr><td>실습 키트(마이크로비트, 아두이노, 햄스터봇 등)</td><td class="num">약 772만 원</td></tr>
+        <tr><td>컴퓨터</td><td class="num">760만 원</td></tr>
+        <tr><td>방과후·캠프 지도 강사비(본교 교사)</td><td class="num">648만 원</td></tr>
+        <tr><td>노트북 충전함</td><td class="num">197만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">2026학년도 AI 중점학교(AI·정보교육 중심형) 사업비 기준입니다. 방과후와 캠프 강사비는 학교운영위원회 심의를 거쳐 지급했습니다.</p>
+</section>
+
+<section id="next">
+  <h2>2026년에 다진 기반 위에서 2027년으로</h2>
+  <div class="year">
+    <div class="card"><h3>2026학년도</h3>
+      <p><b>기반을 다지고 교사의 힘을 키웠습니다.</b></p>
+      <ul class="plain">
+        <li>모든 학생이 배우는 보편적인 AI 교육의 기반을 마련했습니다.</li>
+        <li>교원 역량을 강화하는 데 집중했습니다.</li>
+      </ul></div>
+    <div class="card next"><h3>2027학년도</h3>
+      <p><b>기조는 그대로, 내용은 대폭 강화합니다.</b></p>
+      <ul class="plain">
+        <li>모두가 배우고 교사가 직접 가르치는 방향을 이어 갑니다.</li>
+        <li>AI 교육의 내용을 대폭 강화합니다.</li>
+        <li>실험적인 프로젝트를 준비하고 있습니다. 개발을 마치는 <b>2027년 4월경</b> 선보일 예정입니다.</li>
+      </ul></div>
+  </div>
+  <h3>2027학년도 서울특별시교육청 지정 연구학교로 운영합니다</h3>
+  <p>AI 중점학교에서 쌓은 경험을 바탕으로, AI 연구학교로서 1년을 충실하게 운영하겠습니다. 교사는 AI·디지털 도구로 수업을 바꾸고, 학생은 AI를 올바르게 이해하고 책임 있게 쓰는 힘을 기르는 데 초점을 둡니다.</p>
+  <div class="scroll"><table class="stack">
+    <tbody>
+      <tr><th>연구 영역</th><td>인공지능교육</td></tr>
+      <tr><th>연구 과제</th><td>AI·디지털 도구를 활용해 교수·학습을 혁신하고, 「AI 기반 교수·학습 모델」 등의 현장 적용을 통한 학생의 AI 역량 함양 등 AI 보편교육 실현 방안 연구</td></tr>
+      <tr><th>운영 기간</th><td>2027년 3월 ~ 2028년 2월(1년)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="files">
+  <h2>자료실</h2>
+  <h3 style="margin-top:0">구체적인 사례를 볼 수 있는 게시판</h3>
+  <div class="two">
+    <div class="card"><h3>학교자율시간 수업 자료</h3>
+      <p>학년별 교육과정, 평가 계획, 수업 슬라이드, 수행평가, 학습 사이트, 레고 CS&amp;AI 안내가 있습니다.</p>
+      <p><a class="btn main" href="https://joo.is/suyuai" target="_blank" rel="noopener">joo.is/suyuai 열기</a></p></div>
+    <div class="card"><h3>에듀테크랩 연수 자료</h3>
+      <p>교내 자율연수 자료를 회차별로 모았습니다. 캔바, 풀리수학, 심스페이스, 자작자작, 퀴즈앤 사용법이 있습니다.</p>
+      <p><a class="btn main" href="https://joo.is/에듀테크랩" target="_blank" rel="noopener">joo.is/에듀테크랩 열기</a></p></div>
+  </div>
+
+  <h3>사례발표 슬라이드</h3>
+  <p>2027학년도 AI 중점학교(초등) 관리자 정책 설명회에서 발표한 자료입니다. 화면 아래 화살표를 눌러 넘겨 보세요.</p>
+  <div class="deck"><iframe loading="lazy" title="2027학년도 AI 중점학교(초등) 관리자 정책 설명회 사례발표 슬라이드" src="https://www.canva.com/design/DAHaRD6vNLA/l2_LcwqSuJ7exCQih_hppA/view?embed" allowfullscreen allow="fullscreen"></iframe></div>
+  <p><a href="https://www.canva.com/design/DAHaRD6vNLA/l2_LcwqSuJ7exCQih_hppA/view" target="_blank" rel="noopener">슬라이드를 새 창에서 크게 보기</a></p>
+
+  <h3>내려받아 고쳐 쓰는 한글 파일</h3>
+  <ul class="links">
+    <li><a href="files/plan-grade3.hwpx" download="2026 학교자율시간 운영 계획서(3학년)_서울수유초.hwpx">3학년 학교자율시간 운영 계획서</a><span>AI 정보 기초 17시간, 창의 줄넘기 12시간</span></li>
+    <li><a href="files/plan-grade4.hwpx" download="2026 학교자율시간 운영 계획서(4학년)_서울수유초.hwpx">4학년 학교자율시간 운영 계획서</a><span>AI 정보 활용 17시간, 농구형 게임 12시간</span></li>
+    <li><a href="files/plan-grade5.hwpx" download="2026 학교자율시간 운영 계획서(5학년)_서울수유초.hwpx">5학년 학교자율시간 운영 계획서</a><span>AI 피지컬 컴퓨팅 기초 17시간, 킨볼 게임 15시간</span></li>
+    <li><a href="files/plan-grade6.hwpx" download="2026 학교자율시간 운영 계획서(6학년)_서울수유초.hwpx">6학년 학교자율시간 운영 계획서</a><span>AI 피지컬 컴퓨팅 활용 17시간, 배구형 게임 15시간</span></li>
+    <li><a href="files/contest-plan.hwpx" download="2026 교내 AI 코딩·타자왕 대회 운영 계획_서울수유초.hwpx">교내 AI 코딩·타자왕 대회 운영 계획</a><span>학생 안내문, 참가 계획서, 심사표, 기록표 양식 포함</span></li>
+  </ul>
+  <p class="sub">학교자율시간 운영 계획서는 본격적인 운영 전에 만든 계획입니다. 실제 수업은 피지컬 컴퓨팅 중심으로 조정해 운영했습니다.</p>
+
+  <h3>레고 CS&amp;AI 공식 자료</h3>
+  <ul class="links">
+    <li><a href="https://teach.legoeducation.com/ko-kr/computer-science/lessons?grade-band=blt208ea26397de2978" target="_blank" rel="noopener">교사용 수업 자료 8+</a><span>3·4학년에서 활용</span></li>
+    <li><a href="https://teach.legoeducation.com/ko-kr/computer-science/lessons?grade-band=blt863377b603b0d4f9" target="_blank" rel="noopener">교사용 수업 자료 11+</a><span>5·6학년에서 활용</span></li>
+    <li><a href="https://code.legoeducation.com/ko-kr" target="_blank" rel="noopener">레고 코딩 캔버스</a><span>학생이 태블릿으로 블록코딩하는 화면</span></li>
+  </ul>
+
+  <h3>수업에서 함께 쓴 학습 사이트</h3>
+  <ul class="links">
+    <li><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">티처블 머신</a><span>사진과 소리로 AI를 직접 학습시켜 봅니다.</span></li>
+    <li><a href="https://machinelearningforkids.co.uk/" target="_blank" rel="noopener">머신러닝 포 키즈</a><span>학습시킨 AI를 블록코딩에 연결합니다.</span></li>
+    <li><a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">퀵드로우</a><span>내가 그린 그림을 AI가 알아맞힙니다.</span></li>
+    <li><a href="https://www.autodraw.com/" target="_blank" rel="noopener">오토드로우</a><span>서툰 그림을 AI가 다듬어 줍니다.</span></li>
+    <li><a href="https://beinternetawesome.withgoogle.com/ko_kr/interland/" target="_blank" rel="noopener">인터랜드</a><span>개인정보 보호와 디지털 예절을 게임으로 배웁니다.</span></li>
+    <li><a href="https://www.moralmachine.net/hl/kr" target="_blank" rel="noopener">모럴 머신</a><span>자율주행차의 선택을 두고 AI 윤리를 토론합니다.</span></li>
+    <li><a href="https://1in8b.life/ko/" target="_blank" rel="noopener">80억 분의 1</a><span>데이터로 세계 여러 사람의 삶을 살펴봅니다.</span></li>
+  </ul>
+
+  <h3>그 밖의 참고 자료</h3>
+  <ul class="links">
+    <li><a href="https://bit.ly/suyu-ai-2026" target="_blank" rel="noopener">학부모 운영 안내 페이지(1학기)</a><span>학부모께 AI 중점학교를 안내한 예시입니다.</span></li>
+    <li><b>초등학교 학교자율시간 연계 정보교육 자료집</b><span>서울특별시교육청 자료입니다. 컴퓨팅 시스템, 데이터, 프로그래밍, 인공지능, 디지털 문화를 다룹니다.</span></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <p>서울수유초등학교 과학정보부 · 2026학년도 AI 중점학교(AI·정보교육 중심형)</p>
+</footer>
 </main>
+</div>
+<div class="dock" role="group" aria-label="항목 이동">
+  <button type="button" id="prev">이전</button>
+  <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc">☰ <span>목차</span></button>
+  <button type="button" id="next">다음</button>
+</div>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(s){return d.querySelector(s)},all=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  var save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+
+  // 목차: h2를 모아 번호를 붙인다
+  var secs=all("main section"),ol=$(".toc ol"),toc=$("#toc"),btn=$(".toc-btn"),links=[];
+  secs.forEach(function(s,i){
+    var h=s.querySelector("h2"),t=h.textContent,n=d.createElement("span");
+    h.innerHTML="<span>"+h.innerHTML+"</span>";n.className="n";n.textContent=i+1;h.insertBefore(n,h.firstChild);
+    var li=d.createElement("li"),a=d.createElement("a"),x=d.createElement("span"),y=d.createElement("span");
+    a.href="#"+s.id;x.textContent=i+1;y.textContent=t;a.appendChild(x);a.appendChild(y);li.appendChild(a);ol.appendChild(li);links.push(a);
+  });
+  var openToc=function(o){toc.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)};
+  btn.onclick=function(){openToc(!toc.classList.contains("open"))};
+  ol.addEventListener("click",function(e){if(e.target.closest("a"))openToc(false)});
+  d.addEventListener("keydown",function(e){if(e.key==="Escape"&&toc.classList.contains("open")){openToc(false);btn.focus()}});
+  d.addEventListener("click",function(e){if(!e.target.closest("#toc,.toc-btn"))openToc(false)});
+
+  // 읽은 만큼 막대, 지금 읽는 항목 표시
+  var prev=$("#prev"),next=$("#next"),pg=$(".progress"),label=btn.querySelector("span"),cur=-2,tick=false;
+  function onScroll(){tick=false;
+    var max=root.scrollHeight-innerHeight;pg.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
+    var k=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.35)k=i});
+    if(max>0&&scrollY>=max-2)k=secs.length-1;
+    if(k!==cur){cur=k;links.forEach(function(a,i){if(i===k)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+      prev.disabled=k<0;next.disabled=k>=secs.length-1;label.textContent=k<0?"목차":(k+1)+". "+links[k].lastChild.textContent;
+      if(k>=0&&toc.scrollHeight>toc.clientHeight){var a=links[k];toc.scrollTop=a.offsetTop-toc.clientHeight/2}}
+  }
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener("resize",onScroll);onScroll();
+
+  // 휴대폰 아래쪽 이전·다음
+  var go=function(k){openToc(false);if(k<0)scrollTo(0,0);else if(secs[k])secs[k].scrollIntoView()};
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+
+  // 스타일과 글자 크기
+  var th=$("#theme");th.value=root.dataset.theme;
+  th.onchange=function(){setTheme(th.value);save("suyu-theme",th.value);onScroll()};
+  var up=$("#fs-up"),dn=$("#fs-down"),fs=function(){return Math.round(parseFloat(getComputedStyle(d.body).fontSize))};
+  function setFs(v){v=Math.max(16,Math.min(23,v));root.style.setProperty("--fs",v+"px");save("suyu-fs",v);up.disabled=v>=23;dn.disabled=v<=16;onScroll()}
+  up.onclick=function(){setFs(fs()+1)};dn.onclick=function(){setFs(fs()-1)};
+
+  // 학년 탭
+  var tabs=all("[role=tab]");
+  function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$("#"+b.getAttribute("aria-controls")).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(b,i){b.onclick=function(){pick(b)};b.onkeydown=function(e){var n=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(n!==null){e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true)}}});
+  pick(tabs[0]);
+  function toPane(id){var t=tabs.filter(function(b){return b.getAttribute("aria-controls")===id})[0];if(t){pick(t);$("#"+id).scrollIntoView()}}
+  all("a[data-tab]").forEach(function(a){a.onclick=function(e){e.preventDefault();toPane(a.getAttribute("href").slice(1))}});
+  if(/^#g[3-6]$/.test(location.hash))toPane(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
